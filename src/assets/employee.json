@@ -1,0 +1,29 @@
+{
+  "employee": {
+    "id": "E008",
+    "name": "Hannah Smoterich-Barr",
+    "role": "General worker",
+    "nav": ["home", "Item 1", "Item 2", "Item 3", "Item 4", "Item 5"],
+    "summary": {
+      "totalEarnings": 13140.68,
+      "totalDeductions": 12000.0,
+      "netTotal": 1140.68
+    },
+    "deductions": [
+      { "icon": "description", "label": "UIF", "amount": 35.32 },
+      { "icon": "payments", "label": "PAYE", "amount": 0.0 },
+      { "icon": "point_of_sale", "label": "Total", "amount": 35.32 }
+    ],
+    "filters": ["Secondary", "Primary"],
+    "items": [
+      { "name": "Drafting", "description": "Lorem ipsum dolor", "group": "Group 1", "qty": 3, "rate": 20 },
+      { "name": "Driving", "description": "", "group": "Group 1", "qty": 4, "rate": null },
+      { "name": "Cutting", "description": "", "group": "Group 2", "qty": 6, "rate": null },
+      { "name": "Task 1", "description": "Lorem ipsum dolor", "group": "Group 3", "qty": 3, "rate": 400 },
+      { "name": "Task 2", "description": "", "group": "Group 2", "qty": 4, "rate": 599 },
+      { "name": "Task 3", "description": "Lorem ipsum dolor", "group": "Group 3", "qty": 6, "rate": 60 },
+      { "name": "Task 4", "description": "Lorem ipsum dolor", "group": "Group 2", "qty": 3, "rate": 80 },
+      { "name": "Task 5", "description": "Lorem ipsum dolor", "group": "Group 1", "qty": 4, "rate": 100 }
+    ]
+  }
+}

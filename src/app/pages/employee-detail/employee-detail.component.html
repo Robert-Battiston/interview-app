@@ -1,0 +1,150 @@
+<div class="layout" *ngIf="!loading() && employee() as emp">
+  <aside class="sidenav sidenav--left">
+    <button
+      class="sidenav__title"
+      type="button"
+      aria-label="Home"
+      (click)="onHomeClick()">
+      <img class="sidenav__logo" src="assets/Group.png" alt="Home" width="40" height="40" />
+    </button>
+
+    <ul class="sidenav__list">
+      <li *ngFor="let item of emp.nav.slice(1)">
+        <button
+          type="button"
+          class="nav-btn"
+          (click)="onNavClick(item)"
+          aria-label="{{ item }}">
+          <span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>
+          <span class="nav-text">{{ item }}</span>
+        </button>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main main--split">
+    <section class="main-left">
+      <header class="header">
+        <button class="icon-btn" aria-label="Back">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <div class="header__meta">
+          <h1 class="truncate-1">{{ emp.name }}</h1>
+          <div class="chips">
+            <span class="chip truncate-1">No. {{ emp.id }}</span>
+            <span class="chip truncate-1">{{ emp.role }}</span>
+            <span class="chip truncate-1">Team</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="summary">
+        <div class="summary-row good">
+          <span class="icon-box" aria-hidden="true">
+            <span class="material-symbols-outlined">trending_up</span>
+          </span>
+          <div class="summary-right">
+            <div class="summary-line">
+              <span class="summary-label truncate-1">Total Earnings</span>
+              <span class="summary-amount truncate-1">{{ emp.summary.totalEarnings | currency:'ZAR':'symbol-narrow' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-row warn">
+          <span class="icon-box" aria-hidden="true">
+            <span class="material-symbols-outlined">trending_down</span>
+          </span>
+          <div class="summary-right">
+            <div class="summary-line">
+              <span class="summary-label truncate-1">Total Deductions</span>
+              <span class="summary-amount truncate-1">{{ emp.summary.totalDeductions | currency:'ZAR':'symbol-narrow' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-row neutral">
+          <span class="icon-box" aria-hidden="true">
+            <span class="material-symbols-outlined">account_balance</span>
+          </span>
+          <div class="summary-right">
+            <div class="summary-line">
+              <span class="summary-label truncate-1">Net total</span>
+              <span class="summary-amount truncate-1">{{ emp.summary.netTotal | currency:'ZAR':'symbol-narrow' }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="deductions">
+        <h2 class="truncate-1">Overview</h2>
+        <ul class="deductions__list">
+          <li class="overview-row" *ngFor="let d of emp.deductions">
+            <span class="icon-box icon-box--sm" aria-hidden="true">
+              <span class="material-symbols-outlined">{{ d.icon }}</span>
+            </span>
+            <div class="overview-right">
+              <span class="label truncate-1">{{ d.label }}</span>
+              <span class="amount truncate-1">{{ d.amount | currency:'ZAR':'symbol-narrow' }}</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="main-right">
+      <section class="toolbar">
+        <div class="search">
+          <span class="material-symbols-outlined">search</span>
+          <input
+            #searchBox
+            type="text"
+            placeholder="Search"
+            [value]="query()"
+            (input)="query.set(searchBox.value)" />
+        </div>
+        <div class="filters">
+          <button *ngFor="let f of emp.filters" class="chip-btn">{{ f }}</button>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th class="hide-sm">Description</th>
+              <th>Type</th>
+              <th class="num">Quantity</th>
+              <th class="num">Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of filteredItems(); trackBy: trackByName" [class.error]="!row.rate">
+              <td>{{ row.name }}</td>
+              <td class="hide-sm">{{ row.description || '—' }}</td>
+              <td>{{ row.group }}</td>
+              <td class="num">{{ row.qty }}</td>
+              <td class="num">{{ row.rate == null ? '—' : (row.rate | currency:'ZAR':'symbol-narrow') }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <aside class="sidenav sidenav--right">
+    <h2 class="sidenav__heading">Actions</h2>
+
+    <div class="action-tiles action-tiles--vertical">
+      <button class="tile action-btn" type="button" (click)="onActionClick(0)">
+        <span class="material-symbols-outlined">school</span>
+        <span>Action 1</span>
+      </button>
+      <button class="tile action-btn" type="button" (click)="onActionClick(1)">
+        <span class="material-symbols-outlined">school</span>
+        <span>Action 2</span>
+      </button>
+    </div>
+  </aside>
+</div>

@@ -21,10 +21,8 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
+              { "glob": "**/*", "input": "public", "output": "/" },
+              { "glob": "**/*", "input": "src/assets", "output": "assets" }
             ],
             "styles": [
               "src/styles.scss"
@@ -33,7 +31,8 @@
             "outputMode": "server",
             "ssr": {
               "entry": "src/server.ts"
-            }
+            },
+            "polyfills": ["zone.js"]
           },
           "configurations": {
             "production": {
@@ -87,7 +86,8 @@
             ],
             "styles": [
               "src/styles.scss"
-            ]
+            ],
+            "polyfills": ["zone.js/testing"]
           }
         }
       }
